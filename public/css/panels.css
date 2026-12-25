@@ -1,0 +1,193 @@
+.rail { display: grid; gap: 16px; position: sticky; top: 16px; }
+
+.rules { border-top: 1px solid var(--rule); }
+.rules li { border-bottom: 1px solid var(--rule); }
+.rule { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 4px 12px; border: 0; background: none; text-align: left; line-height: 1.45; }
+.rule:hover { background: var(--over); }
+.rule[aria-pressed="true"] { background: var(--paper); }
+.rule b { font-weight: 600; }
+.rule .state { font-weight: 600; color: var(--soft); }
+.rule[data-status="CONTRADICTED"] .state { color: var(--bad); }
+.rule[data-status="UNVERIFIABLE"] .state { color: var(--lack); }
+.rule .why { display: none; grid-column: 2 / -1; font-size: 14px; }
+.rule[aria-pressed="true"] .why { display: block; }
+
+.rail h2 { margin-bottom: 8px; }
+/* 修改方案是一张三联单：白联在上，底下露出粉联和黄联的边，表格用蓝墨水。 */
+.chit { padding: 12px 14px 14px; background: var(--paper); box-shadow: 3px 3px 0 var(--copy-pink), 6px 6px 0 var(--copy-yellow), 8px 12px 18px 2px var(--shade); }
+.chit:empty { display: none; }
+.chit > h2 { padding-bottom: 5px; border-bottom: 4px double var(--form-ink); color: var(--form-ink); font: 900 17px/1.3 Barlow, var(--hei); letter-spacing: .02em; }
+.plan { width: 100%; border-collapse: collapse; border: 1.5px solid var(--form-ink); font-size: 14px; line-height: 1.4; }
+.plan th, .plan td { padding: 2px 8px; border-top: 1px solid var(--form-line); white-space: nowrap; text-align: left; vertical-align: top; }
+.plan :is(th, td) + td { border-left: 1px solid var(--form-line); }
+.plan thead th { font-weight: 500; font-size: 14px; color: var(--form-ink); background: var(--form-tint); }
+.plan tbody th { font-weight: 600; white-space: normal; }
+.plan .from { color: var(--soft); text-decoration: line-through var(--bad) 2px; white-space: nowrap; }
+.plan .to { font-weight: 600; white-space: nowrap; }
+
+/* 签字、出题和拿通知单都在这一条上，一直贴着窗口底边。 */
+.dock {
+  position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; max-height: 45vh; overflow: auto;
+  margin: 24px calc(var(--side) * -1) 0; padding: 12px var(--side); background: var(--dock); border-top: 1px solid var(--rule); box-shadow: 0 -3px 12px var(--shade);
+}
+.dock:empty { display: none; }
+/* 部署以后，扣子在右下角放一个 58×22 的角标，离两边各 24。底栏和问答的输入栏给它让位。 */
+body:has(#coze-coding-badge) .dock { padding-right: max(var(--side), 98px); }
+body:has(#coze-coding-badge) .ask { padding-bottom: 54px; }
+main:has(.dock:not(:empty, [hidden])) { padding-bottom: 0; }
+.dock > :first-child:not(.outcome) { margin-right: auto; }
+.dock > .plain { text-align: left; }
+.plans > section, .rail > section { scroll-margin-bottom: 90px; }
+.waiting { font-weight: 600; }
+.signers { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.signer { display: grid; grid-template-columns: auto auto auto; gap: 8px; align-items: center; line-height: 1.3; }
+.signer .button[aria-pressed="true"] { border-color: var(--good); background: transparent; color: var(--good); opacity: 1; }
+.signer .button.refuse[aria-pressed="true"] { border-color: var(--bad); color: var(--bad); }
+
+.trial { gap: 8px 14px; }
+.outcome { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.outcome b { padding: 2px 10px 3px; border: 2px solid; border-radius: 3px; color: var(--bad); font: 900 18px/1.2 var(--hei); }
+.outcome[data-gate="CLEAR"] b { color: var(--good); }
+.tried { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-right: auto; }
+.tried li { display: flex; gap: 8px; }
+.refusal { display: flex; gap: 8px; align-items: end; grid-column: 1 / -1; }
+.refusal label { flex: 1; font-size: 14px; }
+.refusal input { display: block; width: 100%; min-height: 38px; margin-top: 4px; padding: 4px 8px; font-size: 16px; }
+.downloads { margin-top: 10px; }
+.signer small { display: block; font-size: 14px; line-height: 1.3; color: var(--soft); }
+
+.signed { margin: 12px 0 14px; }
+.signed li { display: flex; justify-content: space-between; }
+
+.advice li { padding: 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.advice button { border: 0; background: none; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.plans { display: grid; gap: 20px; }
+.hold { margin-top: 10px; line-height: 1.45; }
+.hold b { font-weight: 600; white-space: nowrap; }
+.question.wrong { outline: 3px solid var(--bad); outline-offset: 4px; }
+.rest { margin-top: 12px; }
+.rest h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.choices { margin-top: 2px; }
+.question { display: block; margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule); }
+.question legend { float: left; width: 100%; padding: 0; font-weight: 600; }
+.question > span { font-weight: 600; }
+label.question input[type="text"] { margin-top: 4px; }
+fieldset.question label { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+.question legend + label { clear: both; }
+.question input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--text); }
+.question b { font-weight: 600; min-width: 20px; }
+.question input[type="text"], .versions input { width: 100%; min-height: 34px; padding: 4px 8px; }
+.versions { width: 100%; border-collapse: collapse; }
+.versions th, .versions td { padding: 4px 8px 4px 0; text-align: left; font-weight: 500; white-space: nowrap; }
+.versions thead th { font-size: 14px; color: var(--soft); padding-top: 10px; }
+.versions td:nth-child(3) { width: 68px; }
+.versions td:nth-child(4) { width: 116px; padding-right: 0; }
+
+.drawer {
+  position: fixed; z-index: 20; inset: 0 0 0 auto; width: min(calc(364px + var(--side)), 100vw); display: flex; flex-direction: column;
+  background: var(--paper); box-shadow: 0 0 28px 6px var(--shade);
+}
+.drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 20px 12px; }
+.drawer-head h2 { font: 900 20px/1.35 Barlow, var(--hei); letter-spacing: 0; }
+.drawer-head p { color: var(--soft); }
+.drawer-body { flex: 1; overflow: auto; padding: 4px 20px 24px; }
+.drawer .button { min-height: 34px; }
+
+.compared { max-height: 46vh; overflow: auto; border-block: 2px solid var(--text); }
+.compared button { display: block; width: 100%; padding: 8px 20px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; font-size: 14px; }
+.compared li:last-child button { border-bottom: 0; }
+.compared button:is(:hover, [aria-pressed="true"]) { background: var(--over); }
+.compared b { font-weight: 600; }
+.compared span { display: inline-block; }
+.compared span + span { margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--rule); }
+
+.steps { width: 100%; border-collapse: collapse; }
+.steps th, .steps td { padding: 7px 6px 7px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 500; }
+.steps td:nth-child(n + 2) { white-space: nowrap; }
+.steps small { display: block; font-size: 14px; color: var(--soft); }
+.steps [data-by="doubao"] td:nth-child(2) { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.source { counter-reset: line; font-size: 14px; }
+.source li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 4px 0; line-height: 1.5; }
+.source li::before { counter-increment: line; content: counter(line); color: var(--soft); }
+.source li.hit { background: var(--marker); box-shadow: -20px 0 var(--marker), 20px 0 var(--marker); }
+.source li.hit::before { color: var(--text); font-weight: 600; }
+.source span { display: inline-block; }
+.source span + span { margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--rule); }
+
+/* 原文里这一项的值：对得上的描墨框，对不上的用红铅笔圈。 */
+.drawer mark { position: relative; padding: 1px 6px; background: none; box-shadow: inset 0 0 0 1.5px var(--text); color: inherit; font-weight: 600; }
+:is(.compared [data-state="bad"], .source .bad) mark { margin-inline: 6px; box-shadow: none; }
+:is(.compared [data-state="bad"], .source .bad) mark::after { content: ""; position: absolute; inset: -4px -7px -5px; background: var(--pencil); -webkit-mask: url("/desk/ring.svg") 0 0 / 100% 100%; mask: url("/desk/ring.svg") 0 0 / 100% 100%; pointer-events: none; }
+
+.records button { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; }
+.records button:hover b { text-decoration: underline; }
+.records b { font-weight: 600; }
+.records .gate { font-weight: 600; color: var(--bad); }
+.records .gate[data-gate="CLEAR"] { color: var(--good); }
+.records small { font-size: 14px; color: var(--soft); }
+.records .gate, .records small:last-child { justify-self: end; text-align: right; }
+
+.talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+.talk .mine { justify-self: end; max-width: 85%; overflow-wrap: anywhere; padding: 8px 12px; background: var(--text); color: var(--paper); border-radius: 4px; white-space: pre-wrap; }
+.talk .code { white-space: normal; }
+.talk .reply { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.talk details { margin-top: 6px; font-size: 14px; white-space: normal; color: var(--soft); }
+.talk summary { cursor: pointer; font-weight: 600; }
+/* 问答开着时要点的是“发送”，底栏那个先收成描边。 */
+body:has(.drawer[data-kind="chat"]:not([hidden])) .dock .button.main { border-color: var(--edge); background: transparent; color: var(--text); }
+.asks { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px 0; }
+.asks .button { font-size: 14px; padding: 0 10px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 20px 20px; }
+.ask textarea { min-height: 44px; padding: 9px 12px; resize: none; border-color: var(--edge); border-radius: 4px; }
+.ask .button { min-height: 44px; }
+
+.review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 8px 0 16px; }
+.review-head h1 { font-size: 24px; font-weight: 600; margin-right: auto; }
+.gaps { display: grid; gap: 8px; margin-bottom: 20px; max-width: 860px; }
+.gap { display: grid; grid-template-columns: minmax(0, 1fr) 240px auto; gap: 12px; align-items: center; padding: 8px 14px; background: var(--copy-yellow); }
+.gap b { font-weight: 600; }
+.gap label { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.gap input:not([type="checkbox"]), .gap select { width: 100%; }
+.gaps:empty { display: none; }
+.gap .choice { display: grid; gap: 6px; }
+.gap.wrong { outline: 3px solid var(--bad); }
+.notes { margin-bottom: 16px; font-weight: 600; color: var(--bad); }
+
+.review { display: grid; grid-template-columns: repeat(6, minmax(168px, 1fr)); gap: var(--gap); overflow-x: auto; align-items: start; }
+.review section { position: relative; padding-bottom: 14px; background: var(--paper); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.review section::after { content: ""; position: absolute; top: 0; right: 0; width: 18px; height: 18px; background: var(--fold); box-shadow: -2px 2px 4px var(--fold-shade); }
+.review h2 { padding: 12px 12px 4px; font: 900 20px/1.15 var(--hei); letter-spacing: 0; }
+.review .file span { display: block; font-weight: 600; }
+.review .file { margin: 0 12px; padding: 0 0 8px; border-bottom: 1.5px solid var(--text); font-size: 14px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review h3 { margin: 14px 12px 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.4; }
+.field { display: block; margin: 8px 12px 0; }
+.field > span { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); line-height: 1.5; }
+.field input, .field select, .field textarea, .gap input:not([type="checkbox"]), .gap select { display: block; min-height: 34px; padding: 4px 8px; }
+.field input, .field select, .field textarea { width: 100%; }
+.field textarea { resize: vertical; line-height: 1.4; field-sizing: content; }
+.field.missing input, .field.missing select, .field.missing textarea { border: 1.5px dashed var(--lack); background: var(--field-lack); }
+.field.unfound input, .field.unfound textarea { border-color: var(--bad); }
+.field.unfound em { font-style: normal; font-weight: 600; color: var(--bad); }
+.field.changed input, .field.changed select, .field.changed textarea { border-color: var(--text); border-width: 2px; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .dock > .plain span { display: none; }
+}
+@media (max-width: 1320px) {
+  .rail { position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .rail { grid-template-columns: minmax(0, 1fr); }
+  .drawer { width: 100vw; }
+  .gap { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .review { grid-template-columns: minmax(0, 1fr); }
+  .signers { width: 100%; }
+  .signer { grid-template-columns: 1fr auto auto; width: 100%; }
+  .dock .button { min-height: 44px; }
+  body:has(#coze-coding-badge) .dock { padding-right: var(--side); padding-bottom: 54px; }
+  .dock > a.button { flex: 1; }
+  .dock > .waiting:first-child { width: 100%; }
+}

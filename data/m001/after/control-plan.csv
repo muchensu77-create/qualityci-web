@@ -1,0 +1,8 @@
+文件编号,CP-AXLE-SYN
+文件类型,控制计划
+版本,B
+状态,已批准
+修订日期,2024-02-03
+工序清单,WELD-10;CLEAN-20;ASSEMBLE-30;INSPECT-40
+工序,控制项编号,特性,目标值,下限,上限,单位,控制方法,频次,反应计划
+WELD-10,CTRL-SPATTER-SEAT,CTQ-NUT-SEAT-SPATTER,0,0,0,visible_particle,100%目视检查,每件,隔离、清除焊渣、复检；损伤时升级评审

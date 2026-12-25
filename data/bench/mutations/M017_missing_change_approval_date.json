@@ -1,0 +1,16 @@
+{
+  "mutation_id": "M017_MISSING_CHANGE_APPROVAL_DATE",
+  "description": "变更单没写哪天批准，看不出各份文件是不是批准以后改的。",
+  "operations": [
+    {"op": "delete", "target": "event", "path": "approved_at"}
+  ],
+  "expected_rule_statuses": {
+    "QCI-R001": "PASS",
+    "QCI-R002": "PASS",
+    "QCI-R003": "PASS",
+    "QCI-R004": "UNVERIFIABLE",
+    "QCI-R005": "PASS",
+    "QCI-R006": "PASS",
+    "QCI-R007": "PASS"
+  }
+}

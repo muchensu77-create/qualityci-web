@@ -1,0 +1,17 @@
+变更编号,ECO-SYN-001
+文件类型,变更单
+版本,2
+批准日期,2024-02-01
+风险等级,HIGH
+受影响工序,WELD-10;INSPECT-40
+受影响特性,CTQ-NUT-SEAT-SPATTER
+变更内容,螺母座面焊渣上限由 1 颗改为 0 颗，统一装防飞溅挡板，螺母座面 100% 目视检查
+组合工序,组合特性
+WELD-10,CTQ-NUT-SEAT-SPATTER
+证据编号,证据结果,证据位置
+VAL-SYN-001,PASS,synthetic-validation-report#section-4
+审批角色,审批决定,批准的变更版本
+质量负责人,批准,2
+工艺负责人,批准,2
+豁免编号,对应文件编号,对应变更版本,豁免范围,批准角色,生效日期,失效日期,登记位置
+WVR-SYN-001,PF-AXLE-SYN,2,修订日期例外,质量负责人;工艺负责人,2024-01-15,2024-02-15,WaiverRegister#WVR-SYN-001

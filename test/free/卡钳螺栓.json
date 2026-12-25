@@ -1,0 +1,259 @@
+{
+ "作业指导书": {
+  "document_id": "WI-210-30",
+  "items": [
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧紧力矩",
+    "maximum": "132",
+    "minimum": "118",
+    "process_step_id": "30",
+    "row": 6,
+    "spec_text": "",
+    "target": "125",
+    "unit": "牛·米"
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧的角度",
+    "maximum": "70",
+    "minimum": "50",
+    "process_step_id": "30",
+    "row": 7,
+    "spec_text": "",
+    "target": "60",
+    "unit": "度"
+   }
+  ],
+  "process_steps": [
+   "30"
+  ],
+  "revision": "3",
+  "revision_date": "2026-11-23",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 4,
+   "revision": 2,
+   "revision_date": 3,
+   "status": 2
+  },
+  "status": "已批准"
+ },
+ "变更单": {
+  "affected_characteristics": [],
+  "affected_links": [
+   {
+    "characteristic_id": "",
+    "maximum": "132",
+    "minimum": "118",
+    "process_step_id": "",
+    "row": 4,
+    "target": "125 牛·米",
+    "unit": "牛·米"
+   }
+  ],
+  "affected_process_steps": [
+   "30",
+   "40"
+  ],
+  "approvals": [
+   {
+    "decision": "同意",
+    "event_revision": "1",
+    "role": "质量负责人",
+    "row": 7
+   },
+   {
+    "decision": "同意",
+    "event_revision": "1",
+    "role": "工艺负责人",
+    "row": 7
+   }
+  ],
+  "approved_at": "2026-11-20",
+  "change_summary": "卡钳螺栓换成更硬的一种，拧紧力矩从 110 牛·米 改成 125 牛·米，118 到 132 之间算合格",
+  "event_id": "ECN-2026-0311",
+  "revision": "1",
+  "risk_level": "高",
+  "rows": {
+   "affected_characteristics": null,
+   "affected_process_steps": 5,
+   "approved_at": 3,
+   "event_id": 2,
+   "revision": 2,
+   "risk_level": 2
+  },
+  "validation_evidence": [
+   {
+    "evidence_id": "VAL-0311",
+    "locator": "VAL-0311.pdf",
+    "result": "通过",
+    "row": 6
+   }
+  ],
+  "waivers": []
+ },
+ "控制计划": {
+  "document_id": "CP-210",
+  "items": [
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧紧力矩",
+    "maximum": "132",
+    "minimum": "118",
+    "process_step_id": "30",
+    "row": 6,
+    "spec_text": "",
+    "target": "125",
+    "unit": "牛·米",
+    "control_id": "",
+    "control_method": "电动拧紧枪自动记录",
+    "frequency": "每件都查",
+    "reaction_plan": "停线，隔离产品"
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧的角度",
+    "maximum": "70",
+    "minimum": "50",
+    "process_step_id": "30",
+    "row": 7,
+    "spec_text": "",
+    "target": "60",
+    "unit": "度",
+    "control_id": "",
+    "control_method": "电动拧紧枪自动记录",
+    "frequency": "每件都查",
+    "reaction_plan": "停线"
+   }
+  ],
+  "process_steps": [
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "revision": "5",
+  "revision_date": "2026-11-22",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 4,
+   "revision": 2,
+   "revision_date": 3,
+   "status": 2
+  },
+  "status": "已批准"
+ },
+ "检验记录": {
+  "document_id": "IR-210-1123",
+  "items": [
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧紧力矩",
+    "maximum": "117",
+    "minimum": "103",
+    "process_step_id": "30",
+    "row": 5,
+    "spec_text": "",
+    "target": "110",
+    "unit": "牛·米"
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧的角度",
+    "maximum": "70",
+    "minimum": "50",
+    "process_step_id": "30",
+    "row": 6,
+    "spec_text": "",
+    "target": "60",
+    "unit": "度"
+   }
+  ],
+  "process_steps": [
+   "30"
+  ],
+  "revision": "1",
+  "revision_date": "2026-11-24",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 4,
+   "revision": 2,
+   "revision_date": 3,
+   "status": 2
+  },
+  "status": "已批准",
+  "references": [
+   {
+    "document_id": "WI-210-30",
+    "document_type": "作业指导书",
+    "revision": "3",
+    "row": 7
+   },
+   {
+    "document_id": "CP-210",
+    "document_type": "控制计划",
+    "revision": "4",
+    "row": 7
+   }
+  ]
+ },
+ "过程流程图": {
+  "document_id": "PFD-210",
+  "process_steps": [
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "revision": "4",
+  "revision_date": "2026-11-21",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 4,
+   "revision": 2,
+   "revision_date": 3,
+   "status": 2
+  },
+  "status": "已批准"
+ },
+ "风险分析": {
+  "document_id": "PFMEA-210",
+  "items": [
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧紧力矩",
+    "effect": "卡钳松脱，刹车失灵",
+    "failure_mode_id": "",
+    "process_step_id": "30",
+    "row": 6,
+    "special_characteristic": "是"
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "拧的角度",
+    "effect": "夹得不匀",
+    "failure_mode_id": "",
+    "process_step_id": "30",
+    "row": 7,
+    "special_characteristic": "否"
+   }
+  ],
+  "process_steps": [
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "revision": "6",
+  "revision_date": "2026-09-10",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 4,
+   "revision": 2,
+   "revision_date": 3,
+   "status": 2
+  },
+  "status": "已批准"
+ }
+}

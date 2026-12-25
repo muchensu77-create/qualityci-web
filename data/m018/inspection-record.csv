@@ -1,0 +1,11 @@
+文件编号,IR-AXLE-SYN
+文件类型,检验记录
+版本,B
+状态,已批准
+修订日期,2024-02-04
+工序清单,WELD-10
+工序,特性,目标值,下限,上限,单位
+WELD-10,CTQ-NUT-SEAT-SPATTER,0,0,0,visible_particle
+引用文件类型,引用文件编号,引用版本
+SOP,SOP-AXLE-SYN,B
+控制计划,CP-AXLE-SYN,B

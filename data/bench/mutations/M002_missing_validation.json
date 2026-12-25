@@ -1,0 +1,16 @@
+{
+  "mutation_id": "M002_MISSING_VALIDATION",
+  "description": "变更单没附验证报告，看不出这次改动试过没有。",
+  "operations": [
+    {"op": "delete", "target": "event", "path": "validation_evidence"}
+  ],
+  "expected_rule_statuses": {
+    "QCI-R001": "PASS",
+    "QCI-R002": "PASS",
+    "QCI-R003": "PASS",
+    "QCI-R004": "PASS",
+    "QCI-R005": "PASS",
+    "QCI-R006": "UNVERIFIABLE",
+    "QCI-R007": "PASS"
+  }
+}

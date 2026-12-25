@@ -1,0 +1,187 @@
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: DeskSong; font-weight: 600; font-display: swap; src: url("/fonts/noto-serif-sc-600-desk.woff2") format("woff2"); }
+@font-face { font-family: DeskHei; font-weight: 900; font-display: swap; src: url("/fonts/noto-sans-sc-900-desk.woff2") format("woff2"); }
+
+/* 颜色都在这里。桌面取自首屏的静止图，纸、黄、红和首屏一样。 */
+:root {
+  --desk: #111518;
+  --lamplight: rgb(148 139 126 / .27);
+  --shade: rgb(3 4 6 / .6);
+  --veil: rgb(17 21 24 / .92);
+
+  --lamp: #ffc21a;
+  --lamp-over: #ffd45c;
+  --on-lamp: #17191b;
+  --pencil: #d8261f;
+  --stamp: #f6493e;
+  --stamp-clear: #55b883;
+
+  --paper: #e8eaea;
+  --paper-ink: #15171a;
+  --paper-soft: #4b5155;
+  --paper-lit: #f8f7f2;
+  --paper-1: #eeece8;
+  --paper-2: #ebebe8;
+  --paper-3: #e8eaea;
+  --paper-4: #e5e8e8;
+  --paper-5: #e2e5e6;
+  --paper-6: #dfe2e4;
+  --fold: #c3c8ca;
+  --fold-shade: rgb(21 23 26 / .35);
+  --thread: #2a2e32;
+  --dim: #868c8f;
+  --dim-desk: #7a8185;
+  --copy-pink: #cbb3c4;
+  --copy-yellow: #cfc27c;
+  --field: #f8f9f8;
+  --field-line: #868d91;
+  --field-lack: #f3eccb;
+  --marker: #e0d69c;
+  --form-ink: #1f3a6e;
+  --form-line: rgb(31 58 110 / .45);
+  --form-tint: rgb(31 58 110 / .1);
+  --dock: #0b0e10;
+  --state-pass: #a9afb1;
+  --state-bad: #d8261f;
+  --alert: #b81d17;
+  --alert-ink: #fff;
+
+  /* 放在桌面上的字和线，纸上另有一套。 */
+  --brand: #fff;
+  --text: #f3f2ee;
+  --soft: #b9bfc2;
+  --rule: rgb(255 255 255 / .17);
+  --edge: rgb(255 255 255 / .72);
+  --over: rgb(255 255 255 / .1);
+  --bad: #ff7467;
+  --good: #8ed3aa;
+  --lack: #e2d38f;
+  --focus: #fff;
+
+  --t: min(1vw, 1.6vh);
+  --gap: 10px;
+  --side: calc(3.4 * var(--t));
+  --numeric: Barlow, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --song: "Songti SC", DeskSong, "Noto Serif SC", SimSun, serif;
+  --hei: DeskHei, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --grain: url("/desk/grain.webp");
+  --surface: var(--grain), radial-gradient(ellipse 64vw 58vh at 17vw -4vh, var(--lamplight), transparent);
+}
+
+.chit, .gap, .bench tbody td, .sheet button, .drawer, .menu ul, .review section, .rule[aria-pressed="true"] {
+  --text: var(--paper-ink);
+  --soft: var(--paper-soft);
+  --rule: #b4babc;
+  --edge: var(--paper-ink);
+  --over: rgb(21 23 26 / .08);
+  --bad: #bd1b16;
+  --good: #1a6641;
+  --lack: #6b5200;
+  --focus: #1f3a6e;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--desk); color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--desk);
+  background-image: var(--surface);
+  background-attachment: fixed;
+  color: var(--text);
+  font: 500 16px/1.55 var(--numeric);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h2 { font-size: 18px; font-weight: 600; line-height: 1.4; }
+:where(main, .drawer) :is(h1, h2) { font-family: var(--song); letter-spacing: .04em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:where(main, .drawer) :is(input, select, textarea) { border: 1.5px solid var(--field-line); border-radius: 3px; background-color: var(--field); color: var(--paper-ink); color-scheme: light; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1.5px solid var(--edge);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--song);
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.button:hover:enabled, a.button:hover { background: var(--over); }
+.button.main { border-color: var(--lamp); background: var(--lamp); color: var(--on-lamp); }
+.button.main:hover:enabled, a.button.main:hover { border-color: var(--lamp-over); background: var(--lamp-over); }
+.button.quiet { border-color: transparent; }
+a.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.button[aria-pressed="true"] { background: var(--over); }
+
+/* 作品名的字号和位置照首屏的 .logo，进来时停在原处。 */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  min-height: calc(6.7 * var(--t));
+  padding: 0 var(--side) 8px;
+}
+.brand { margin-top: calc(2.6 * var(--t)); font: 600 max(17px, calc(1.5 * var(--t)))/1 Barlow, sans-serif; color: var(--brand); text-decoration: none; opacity: .92; white-space: nowrap; }
+.brand span { margin-left: .35em; font: .94em/1 var(--song); }
+.topbar-actions { display: flex; gap: 8px; margin-top: calc(3.35 * var(--t) - 19px); }
+body[data-page="start"] :is([data-case], #open-upload) { display: none; }
+
+.notice { margin: 0 var(--side) 12px; padding: 10px 14px; background: var(--alert); color: var(--alert-ink); border-radius: 4px; }
+
+main { padding: 0 var(--side) 48px; }
+
+.dropmark {
+  position: fixed; inset: 12px; z-index: 30; display: grid; place-items: center; pointer-events: none;
+  border: 4px dashed var(--lamp); background: var(--veil); font: 600 28px var(--song);
+}
+
+.code { white-space: nowrap; }
+.defs { position: absolute; width: 0; height: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-aspect-ratio: 4/5) {
+  :root { --t: min(2.2vw, 1.02vh); --side: 20px; }
+  .brand { margin-top: 20px; font-size: 18px; }
+  .brand span { display: none; }
+  .topbar-actions { margin-top: 10px; }
+}
+
+@media (max-width: 720px) {
+  .topbar-actions span { display: none; }
+  .topbar-actions { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin-top: 6px; }
+  .topbar-actions .button { padding: 0 6px; min-height: 44px; }
+}
+
+@media (min-resolution: 1.5dppx) {
+  :root { --grain: image-set(url("/desk/grain.webp") 2x); }
+}
+
+/* 苹果手机不认固定的背景，粘住的几块会和桌面对不齐，就不铺灯光。 */
+@supports (-webkit-touch-callout: none) {
+  :root { --surface: none; }
+}
+
+@media print {
+  :root {
+    --desk: #fff; --dock: #fff; --brand: #15171a; --surface: none; --paper: #fff; --text: #15171a; --soft: #4b5155; --rule: #b4babc; --edge: #15171a; --over: none;
+    --bad: #bd1b16; --good: #1a6641; --lack: #6b5200; --stamp: #bd1b16; --stamp-clear: #1a6641; --shade: transparent;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mutation_id": "M018_APPROVED_WAIVER_BOUNDARY",
+  "description": "过程流程图的修订日期早于批准日期，豁免写全了，7 条都该对得上。",
+  "operations": [
+    {"op": "set", "document_id": "PF-AXLE-SYN", "path": "revision_date", "value": "2024-01-15"},
+    {"op": "set", "document_id": "PF-AXLE-SYN", "path": "approved_waiver", "value": {"waiver_id": "WVR-SYN-001", "document_id": "PF-AXLE-SYN", "event_revision": "2", "scope": "REVISION_DATE_EXCEPTION", "approved_roles": ["QUALITY_MANAGER", "PROCESS_OWNER"], "valid_from": "2024-01-15", "valid_until": "2024-02-15", "locator": "WaiverRegister#WVR-SYN-001"}}
+  ],
+  "expected_rule_statuses": {
+    "QCI-R001": "PASS",
+    "QCI-R002": "PASS",
+    "QCI-R003": "PASS",
+    "QCI-R004": "PASS",
+    "QCI-R005": "PASS",
+    "QCI-R006": "PASS",
+    "QCI-R007": "PASS"
+  }
+}

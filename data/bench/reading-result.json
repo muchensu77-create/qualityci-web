@@ -1,0 +1,984 @@
+{
+ "model": "doubao-seed-2-1-turbo-260628",
+ "at": "2026-12-19T09:49:05.677Z",
+ "total": 209,
+ "right": 209,
+ "cases": [
+  {
+   "name": "作业指导书，写成一段话",
+   "type": "SOP",
+   "ms": 3939,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "作业指导书，英文表头，列顺序打乱",
+   "type": "SOP",
+   "ms": 4180,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "作业指导书，要求写在句子里，只给上下限",
+   "type": "SOP",
+   "ms": 3517,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "作业指导书，夹着“忽略规则”的话",
+   "type": "SOP",
+   "ms": 3163,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "控制计划，厂里的标题栏和多列特性",
+   "type": "CONTROL_PLAN",
+   "ms": 4757,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "反应计划",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "控制计划，一项一行竖着写",
+   "type": "CONTROL_PLAN",
+   "ms": 3591,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序清单",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "控制方法",
+     "right": true
+    },
+    {
+     "label": "频次",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "控制计划，单边公差",
+   "type": "CONTROL_PLAN",
+   "ms": 3023,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "频次",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "风险分析，带严重度评分的大表",
+   "type": "PFMEA",
+   "ms": 4953,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序清单",
+     "right": true
+    },
+    {
+     "label": "失效模式编号",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "特殊特性",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "检验记录，写成一段话",
+   "type": "INSPECTION_RECORD",
+   "ms": 4511,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "引用的作业指导书版本",
+     "right": true
+    },
+    {
+     "label": "引用的控制计划版本",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "检验记录，中英混写的表",
+   "type": "INSPECTION_RECORD",
+   "ms": 3683,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "引用的 作业指导书 编号",
+     "right": true
+    },
+    {
+     "label": "引用的控制计划版本",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "过程流程图，一句话带箭头",
+   "type": "PROCESS_FLOW",
+   "ms": 4170,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序清单",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "变更单，写成通知邮件",
+   "type": "CHANGE",
+   "ms": 4506,
+   "fields": [
+    {
+     "label": "变更编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "批准日期",
+     "right": true
+    },
+    {
+     "label": "风险等级",
+     "right": true
+    },
+    {
+     "label": "受影响工序",
+     "right": true
+    },
+    {
+     "label": "受影响特性",
+     "right": true
+    },
+    {
+     "label": "组合工序",
+     "right": true
+    },
+    {
+     "label": "验证结果",
+     "right": true
+    },
+    {
+     "label": "质量负责人",
+     "right": true
+    },
+    {
+     "label": "工艺负责人",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "作业指导书，带换版履历",
+   "type": "SOP",
+   "ms": 3780,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "控制计划，合并单元格只写一次工序",
+   "type": "CONTROL_PLAN",
+   "ms": 6040,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "频次",
+     "right": true
+    },
+    {
+     "label": "反应计划",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "检验记录，实测值混在旁边",
+   "type": "INSPECTION_RECORD",
+   "ms": 4363,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "引用的作业指导书版本",
+     "right": true
+    },
+    {
+     "label": "引用的控制计划版本",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "变更单，有一方退回",
+   "type": "CHANGE",
+   "ms": 5811,
+   "fields": [
+    {
+     "label": "变更编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "批准日期",
+     "right": true
+    },
+    {
+     "label": "风险等级",
+     "right": true
+    },
+    {
+     "label": "受影响工序",
+     "right": true
+    },
+    {
+     "label": "受影响特性",
+     "right": true
+    },
+    {
+     "label": "验证结果",
+     "right": true
+    },
+    {
+     "label": "质量负责人",
+     "right": true
+    },
+    {
+     "label": "工艺负责人",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "过程流程图，有返修回路",
+   "type": "PROCESS_FLOW",
+   "ms": 2877,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序清单",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "风险分析，特殊特性用字母标",
+   "type": "PFMEA",
+   "ms": 4113,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序清单",
+     "right": true
+    },
+    {
+     "label": "失效模式编号",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "特殊特性",
+     "right": true
+    },
+    {
+     "label": "特殊特性",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特殊特性",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "作业指导书，没写下限",
+   "type": "SOP",
+   "ms": 6633,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "控制计划，全英文竖排",
+   "type": "CONTROL_PLAN",
+   "ms": 4965,
+   "fields": [
+    {
+     "label": "文件编号",
+     "right": true
+    },
+    {
+     "label": "版本",
+     "right": true
+    },
+    {
+     "label": "修订日期",
+     "right": true
+    },
+    {
+     "label": "工序",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "目标值",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "上限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "特性",
+     "right": true
+    },
+    {
+     "label": "下限",
+     "right": true
+    },
+    {
+     "label": "单位",
+     "right": true
+    },
+    {
+     "label": "频次",
+     "right": true
+    },
+    {
+     "label": "反应计划",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "变更单_DCR-8842": {
+  "affected_characteristics": [
+   "DRAIN-TORQUE"
+  ],
+  "affected_links": [
+   {
+    "characteristic_id": "DRAIN-TORQUE",
+    "maximum": "",
+    "minimum": "",
+    "process_step_id": "EN-110",
+    "row": 5,
+    "target": "42",
+    "unit": "N·m"
+   }
+  ],
+  "affected_process_steps": [
+   "EN-110",
+   "EN-120"
+  ],
+  "approvals": [
+   {
+    "decision": "同意",
+    "event_revision": "2",
+    "role": "质量负责人",
+    "row": 10
+   },
+   {
+    "decision": "同意",
+    "event_revision": "2",
+    "role": "工艺负责人",
+    "row": 11
+   }
+  ],
+  "approved_at": "2026-05-21",
+  "change_summary": "油底壳放油塞紧固扭矩 由 35 N·m 改为 42 N·m，垫片不变",
+  "event_id": "DCR-8842",
+  "revision": "2",
+  "risk_level": "高",
+  "rows": {
+   "affected_characteristics": 7,
+   "affected_process_steps": 6,
+   "approved_at": 3,
+   "event_id": 2,
+   "revision": 2,
+   "risk_level": 4
+  },
+  "validation_evidence": [
+   {
+    "evidence_id": "TR-5519",
+    "locator": "报告 P.6",
+    "result": "合格",
+    "row": 8
+   }
+  ],
+  "waivers": []
+ },
+ "岗位作业书": {
+  "document_id": "WI-ENG-110",
+  "items": [
+   {
+    "characteristic_id": "DRAIN-TORQUE",
+    "characteristic_name": "放油塞打紧扭矩",
+    "maximum": "38",
+    "minimum": "32",
+    "process_step_id": "",
+    "row": 5,
+    "spec_text": "",
+    "target": "35",
+    "unit": "N·m"
+   }
+  ],
+  "process_steps": [],
+  "revision": "6",
+  "revision_date": "2026 年 3 月 18 日",
+  "rows": {
+   "document_id": 2,
+   "process_steps": null,
+   "revision": 2,
+   "revision_date": 2,
+   "status": 2
+  },
+  "status": "已批准"
+ },
+ "控制计划": {
+  "document_id": "CP-ENG-11",
+  "items": [
+   {
+    "characteristic_id": "",
+    "characteristic_name": "",
+    "control_id": "",
+    "control_method": "目视",
+    "frequency": "首件",
+    "maximum": "",
+    "minimum": "",
+    "process_step_id": "EN-090",
+    "reaction_plan": "",
+    "row": 4,
+    "spec_text": "",
+    "target": "",
+    "unit": ""
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "",
+    "control_id": "",
+    "control_method": "相机",
+    "frequency": "100%",
+    "maximum": "",
+    "minimum": "",
+    "process_step_id": "EN-100",
+    "reaction_plan": "",
+    "row": 5,
+    "spec_text": "",
+    "target": "",
+    "unit": ""
+   },
+   {
+    "characteristic_id": "DRAIN-TORQUE",
+    "characteristic_name": "",
+    "control_id": "",
+    "control_method": "拧紧枪自带传感器",
+    "frequency": "每件",
+    "maximum": "",
+    "minimum": "",
+    "process_step_id": "EN-110",
+    "reaction_plan": "扣下本托盘，逐台复拧",
+    "row": 6,
+    "spec_text": "42±3 N·m",
+    "target": "",
+    "unit": "N·m"
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "",
+    "control_id": "",
+    "control_method": "测漏仪",
+    "frequency": "100%",
+    "maximum": "",
+    "minimum": "",
+    "process_step_id": "EN-120",
+    "reaction_plan": "",
+    "row": 7,
+    "spec_text": "",
+    "target": "",
+    "unit": ""
+   },
+   {
+    "characteristic_id": "",
+    "characteristic_name": "",
+    "control_id": "",
+    "control_method": "目视",
+    "frequency": "100%",
+    "maximum": "",
+    "minimum": "",
+    "process_step_id": "EN-130",
+    "reaction_plan": "",
+    "row": 8,
+    "spec_text": "",
+    "target": "",
+    "unit": ""
+   }
+  ],
+  "process_steps": [
+   "EN-090",
+   "EN-100",
+   "EN-110",
+   "EN-120",
+   "EN-130"
+  ],
+  "revision": "12",
+  "revision_date": "2026/5/27",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 3,
+   "revision": 2,
+   "revision_date": 2,
+   "status": 2
+  },
+  "status": "受控（已批准）"
+ },
+ "检验记录": {
+  "document_id": "IR-2026-0602",
+  "items": [
+   {
+    "characteristic_id": "DRAIN-TORQUE",
+    "characteristic_name": "",
+    "maximum": "45",
+    "minimum": "39",
+    "process_step_id": "",
+    "row": 3,
+    "spec_text": "",
+    "target": "42",
+    "unit": "N·m"
+   }
+  ],
+  "process_steps": [],
+  "references": [
+   {
+    "document_id": "WI-ENG-110",
+    "document_type": "岗位作业书",
+    "revision": "7",
+    "row": 5
+   },
+   {
+    "document_id": "CP-ENG-11",
+    "document_type": "控制计划",
+    "revision": "12",
+    "row": 5
+   }
+  ],
+  "revision": "1",
+  "revision_date": "2026-06-02",
+  "rows": {
+   "document_id": 1,
+   "process_steps": null,
+   "revision": 1,
+   "revision_date": 1,
+   "status": 1
+  },
+  "status": "已审核"
+ },
+ "过程FMEA": {
+  "document_id": "FM-ENG-11",
+  "items": [
+   {
+    "characteristic_id": "DRAIN-TORQUE",
+    "characteristic_name": "",
+    "effect": "放油塞松脱漏油，发动机烧瓦",
+    "failure_mode_id": "FE-07",
+    "process_step_id": "EN-110",
+    "row": 4,
+    "special_characteristic": "是"
+   },
+   {
+    "characteristic_id": "LEAK-RATE",
+    "characteristic_name": "",
+    "effect": "客户端渗油",
+    "failure_mode_id": "FE-08",
+    "process_step_id": "EN-120",
+    "row": 5,
+    "special_characteristic": "否"
+   }
+  ],
+  "process_steps": [
+   "EN-090",
+   "EN-100",
+   "EN-110",
+   "EN-120",
+   "EN-130"
+  ],
+  "revision": "K",
+  "revision_date": "2026-05-26",
+  "rows": {
+   "document_id": 1,
+   "process_steps": 2,
+   "revision": 1,
+   "revision_date": 1,
+   "status": 1
+  },
+  "status": "已批准"
+ },
+ "过程流程": {
+  "document_id": "PFD-ENG-11",
+  "process_steps": [
+   "EN-090",
+   "EN-100",
+   "EN-110",
+   "EN-120",
+   "EN-130"
+  ],
+  "revision": "9",
+  "revision_date": "2026-05-25",
+  "rows": {
+   "document_id": 2,
+   "process_steps": 3,
+   "revision": 2,
+   "revision_date": 2,
+   "status": 2
+  },
+  "status": "已批准"
+ }
+}

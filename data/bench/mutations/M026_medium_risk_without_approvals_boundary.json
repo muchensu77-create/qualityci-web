@@ -1,0 +1,17 @@
+{
+  "mutation_id": "M026_MEDIUM_RISK_WITHOUT_APPROVALS_BOUNDARY",
+  "description": "风险等级是中，没有两位负责人的批准也行，7 条都该对得上。",
+  "operations": [
+    {"op": "set", "target": "event", "path": "risk_level", "value": "MEDIUM"},
+    {"op": "set", "target": "event", "path": "approvals", "value": []}
+  ],
+  "expected_rule_statuses": {
+    "QCI-R001": "PASS",
+    "QCI-R002": "PASS",
+    "QCI-R003": "PASS",
+    "QCI-R004": "PASS",
+    "QCI-R005": "PASS",
+    "QCI-R006": "PASS",
+    "QCI-R007": "PASS"
+  }
+}

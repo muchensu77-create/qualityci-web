@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QualityCI 质量文件核对</title>
+  <meta name="theme-color" content="#111518">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/bench.css">
+  <link rel="stylesheet" href="/css/panels.css">
+  <link rel="stylesheet" href="/css/intro.css">
+</head>
+<body>
+  <!-- 首屏的查案。地址里带 # 的直接去那一页，模板不展开，图片和影片都不下载。 -->
+  <template id="intro-template">
+    <div class="intro" id="intro" role="region" aria-label="一个案例" data-state="gate" data-shot="dark" data-view="start">
+      <svg class="defs" aria-hidden="true"><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" result="rough"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.5" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02 .03" numOctaves="5" seed="9" result="wear"/><feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 4.35" result="holes"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3" result="rough"/><feComposite in="rough" in2="holes" operator="in"/></filter></svg>
+      <div class="stage">
+        <picture class="shot" data-at="dark">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_dark.webp">
+          <img src="/media/v5/wide_dark.webp" fetchpriority="high" alt="桌上一份文件，写着允许焊渣上限 1 颗">
+        </picture>
+        <picture class="shot" data-at="start">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_start.webp">
+          <img src="/media/v5/wide_start.webp" fetchpriority="low" alt="一颗烧红的焊渣砸在“1 颗”旁边，把纸烧焦了">
+        </picture>
+        <picture class="shot embers">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_dim.webp">
+          <img src="/media/v5/wide_dim.webp" fetchpriority="low" alt="">
+        </picture>
+        <picture class="shot" data-at="whole">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_whole.webp">
+          <img src="/media/v5/wide_whole.webp" fetchpriority="low" alt="六份文件摊在桌上，用一根红绳串着">
+        </picture>
+        <picture class="shot" data-at="broken">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_broken.webp">
+          <img src="/media/v5/wide_broken.webp" fetchpriority="low" alt="六份文件用红绳串着，红绳在作业指导书上断开">
+        </picture>
+        <picture class="shot" data-at="fixed">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_fixed.webp">
+          <img src="/media/v5/wide_fixed.webp" fetchpriority="low" alt="红绳接好，提起一张修改通知单">
+        </picture>
+        <article class="slip">
+          <header>
+            <p>变更 ECO-SYN-001 <br>生效 2024-02-05</p>
+            <h2>修改通知单</h2>
+            <p class="number">XG-SYN-001</p>
+          </header>
+          <section class="changes">
+            <table>
+              <caption>作业指导书 <small>SOP-AXLE-SYN</small></caption>
+              <thead><tr><th></th><th>原来</th><th>改成</th></tr></thead>
+              <tbody>
+                <tr><th>版本 <small>第 3 行</small></th><td><s>A</s></td><td>B</td></tr>
+                <tr><th>修订日期 <small>第 5 行</small></th><td><s>2024-01-10</s></td><td>2024-02-05</td></tr>
+                <tr class="key"><th>允许焊渣 <small>第 8 行</small></th><td><s>1 颗</s></td><td>0 颗</td></tr>
+              </tbody>
+            </table>
+            <div class="recheck">
+              <h3>隔离复检</h3>
+              <p><b>2024-02-01</b> 到 <b>02-05</b></p>
+              <p>按 A 版做的零件</p>
+              <p>改按 0 颗重新检查</p>
+            </div>
+          </section>
+          <footer>
+            <p>质量负责人<button type="button" class="seal"><b>同意</b><span>盖章</span></button></p>
+            <p>工艺负责人<button type="button" class="seal"><b>同意</b><span>盖章</span></button></p>
+          </footer>
+        </article>
+        <video class="shot" data-film="opening" muted playsinline preload="auto"></video>
+        <video class="shot" data-film="break" muted playsinline preload="metadata"></video>
+        <video class="shot" data-film="mend" muted playsinline preload="metadata"></video>
+        <canvas class="heat"></canvas>
+        <div class="beam" data-beam="dark"><picture class="shot">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_dark.webp">
+          <img src="/media/v5/wide_dark.webp" alt="">
+        </picture></div>
+        <div class="beam" data-beam="whole"><picture class="shot">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_whole_lit.webp">
+          <img src="/media/v5/wide_whole_lit.webp" fetchpriority="low" alt="">
+        </picture></div>
+        <div class="beam" data-beam="broken"><picture class="shot">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/media/v5/tall_broken_lit.webp">
+          <img src="/media/v5/wide_broken_lit.webp" fetchpriority="low" alt="">
+        </picture></div>
+        <div class="ring" data-ring="title"><svg viewBox="0 0 240 130" preserveAspectRatio="none" aria-hidden="true"><path d="M34 104C6 84 2 50 34 27 74-1 170 0 210 30c34 27 24 70-22 86C134 134 52 128 22 92 0 62 24 24 88 13"/></svg></div>
+        <button type="button" class="ring" data-ring="one" aria-label="看“1 颗”写在哪份文件上"><svg viewBox="0 0 240 130" preserveAspectRatio="none" aria-hidden="true"><path d="M34 104C6 84 2 50 34 27 74-1 170 0 210 30c34 27 24 70-22 86C134 134 52 128 22 92 0 62 24 24 88 13"/></svg></button>
+        <button type="button" class="file" data-file="sop" aria-label="翻开作业指导书"></button>
+        <button type="button" class="file" data-file="change" aria-label="翻开变更单"><svg viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M7 27c6 5 10 10 13 17C27 26 38 14 54 5"/></svg></button>
+        <button type="button" class="file" data-file="flow" aria-label="翻开过程流程图"><svg viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M7 27c6 5 10 10 13 17C27 26 38 14 54 5"/></svg></button>
+        <button type="button" class="file" data-file="pfmea" aria-label="翻开风险分析"><svg viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M7 27c6 5 10 10 13 17C27 26 38 14 54 5"/></svg></button>
+        <button type="button" class="file" data-file="control" aria-label="翻开控制计划"><svg viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M7 27c6 5 10 10 13 17C27 26 38 14 54 5"/></svg></button>
+        <button type="button" class="file" data-file="record" aria-label="翻开检验记录"><svg viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M7 27c6 5 10 10 13 17C27 26 38 14 54 5"/></svg></button>
+        <p class="closing" aria-hidden="true">结案</p>
+      </div>
+
+      <p class="logo">QualityCI <span>质量文件核对</span></p>
+      <ol class="clues" aria-label="线索"><li><b>1</b>颗</li><li><b>B</b>版</li></ol>
+      <nav>
+        <button type="button" class="mute" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="cross" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
+        <button type="button" class="skip">跳过</button>
+        <button type="button" class="again" hidden>再看一遍</button>
+      </nav>
+
+      <section class="gate">
+        <p>工厂改了规定：焊渣一颗都不许有。</p>
+        <h1>哪份文件没跟着改？</h1>
+        <button type="button" class="do" data-do="light">开灯查</button>
+      </section>
+
+      <section class="look" hidden>
+        <div class="scrap" aria-hidden="true"><div class="crop"></div><div class="mark"><svg viewBox="0 0 240 130" preserveAspectRatio="none" aria-hidden="true"><path d="M34 104C6 84 2 50 34 27 74-1 170 0 210 30c34 27 24 70-22 86C134 134 52 128 22 92 0 62 24 24 88 13"/></svg></div></div>
+        <div class="paper"><div class="half upper"><img alt=""><div class="mark edition"><svg viewBox="0 0 240 130" preserveAspectRatio="none" aria-hidden="true"><path d="M34 104C6 84 2 50 34 27 74-1 170 0 210 30c34 27 24 70-22 86C134 134 52 128 22 92 0 62 24 24 88 13"/></svg></div></div><div class="half lower"><img alt=""><div class="mark cited"><svg viewBox="0 0 240 130" preserveAspectRatio="none" aria-hidden="true"><path d="M34 104C6 84 2 50 34 27 74-1 170 0 210 30c34 27 24 70-22 86C134 134 52 128 22 92 0 62 24 24 88 13"/></svg></div></div><svg class="ok" viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M7 27c6 5 10 10 13 17C27 26 38 14 54 5"/></svg></div>
+        <svg class="thread" aria-hidden="true"><defs><mask id="grow" maskUnits="userSpaceOnUse"><path pathLength="1"/></mask></defs><g mask="url(#grow)"><path class="shade"/><path class="core"/><path class="twist"/><path class="shine"/></g></svg>
+      </section>
+
+      <div class="words">
+        <p class="say" aria-live="polite"></p>
+        <button type="button" class="do" data-do="find" hidden>看看是哪份</button>
+        <button type="button" class="do" data-do="back" hidden>放回去</button>
+        <button type="button" class="do" data-do="scan" hidden>让 QualityCI 找</button>
+        <button type="button" class="do" data-do="how" hidden>怎么改</button>
+        <button type="button" class="do" data-do="burn" hidden>换上 B 版</button>
+        <div class="ending" hidden>
+          <button type="button" class="do" data-do="upload">查我的文件</button>
+          <button type="button" class="save" data-do="ask">换你出题</button>
+          <a class="save" href="/media/v5/notice.pdf" download="修改通知单_XG-SYN-001.pdf">下载通知单</a>
+        </div>
+      </div>
+    </div>
+  </template>
+  <script>
+    if (location.hash.length < 2) {
+      document.body.dataset.page = 'intro';
+      document.body.prepend(document.getElementById('intro-template').content.cloneNode(true));
+    }
+  </script>
+  <!-- 印泥没盖实的样子，给结论那枚章用。 -->
+  <svg class="defs" aria-hidden="true"><filter id="stamp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05 .07" numOctaves="4" seed="4" result="wear"/><feColorMatrix in="wear" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.6" result="holes"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" result="rough"/><feComposite in="rough" in2="holes" operator="in"/></filter></svg>
+  <header class="topbar">
+    <a class="brand" href="#">QualityCI <span>质量文件核对</span></a>
+    <nav class="topbar-actions" aria-label="主要操作">
+      <button type="button" class="button" data-case="M001">看焊渣案例</button>
+      <button type="button" class="button" data-case="M018">看<span>一个日期早了却</span>放行<span>的</span>案例</button>
+      <button type="button" class="button" id="open-upload">上传文件</button>
+      <button type="button" class="button quiet" id="open-history">核对记录</button>
+      <a class="button quiet" href="#bench">评测</a>
+      <button type="button" class="button quiet" id="open-chat">问答</button>
+    </nav>
+  </header>
+  <p class="notice" id="notice" role="alert" hidden></p>
+  <main id="view"></main>
+  <aside class="drawer" id="drawer" hidden></aside>
+  <div class="dropmark" id="dropmark" hidden>松开，读取文件</div>
+  <input type="file" id="file-input" multiple accept=".csv,.txt,.xlsx,.docx,.xls,.pdf" hidden>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
